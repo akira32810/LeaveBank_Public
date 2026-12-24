@@ -1,0 +1,142 @@
+﻿@model  LeaveSell.Models.LeaveBankModel
+
+@{
+    ViewBag.Title = "Leave Bank";
+}
+
+
+
+<img src="~/images/leavesell_2019.png" alt="Leave sell logo" />
+
+
+
+@using (Html.BeginForm("Index", "Home", FormMethod.Post))
+{
+
+    <h3>You currently have: <b>@ViewBag.NumOfPersonalHours personal hours</b></h3>
+    if (!string.IsNullOrEmpty(ViewBag.NumOfPersonalHours) && !string.IsNullOrEmpty(ViewBag.EmpDateHire))
+    {
+        DateTime EmpDate = Convert.ToDateTime(ViewBag.EmpDateHire);
+        DateTime CompareDate = EmpDate.AddYears(1);
+        if (Convert.ToDouble(ViewBag.NumOfPersonalHours) < 80 || CompareDate > DateTime.Now)
+        {
+                     <div><b> You are not allow to fill out this form because you either have less than 80 hours or your employee status have not been with the public for more than a year </b></div>
+        }
+        else if (string.IsNullOrEmpty(ViewBag.NumOfPersonalHours) || string.IsNullOrEmpty(ViewBag.EmpDateHire))
+        {
+                      <div>Not able to get Personal hours or Employee Date, please contact admin</div>
+                      <div>Personal hours: @ViewBag.NumOfPersonalHours | Employee Hire date: @ViewBag.EmpDateHire </div>
+        }
+
+
+
+        else {
+
+            if (Convert.ToBoolean(ViewBag.GrandFatheredIn) == true)
+            {
+                <div style="color:green; font-weight:bold">You are grandfathered in and do not need to fill out this form, but you may submit the form if you want to.</div>
+            }
+
+        <div class="form-group">
+            @Html.Label("EEID", htmlAttributes: new { @class = "control-label required" })
+            <span class="text-danger">(Please enter your Employee ID)</span>
+            <div>
+                @Html.EditorFor(x => x.EmployeeID, new { htmlAttributes = new { @class = "form-control", } })
+                @Html.ValidationMessageFor(x => x.EmployeeID, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+
+        <div class="form-group">
+            @Html.Label("Last Name", htmlAttributes: new { @class = "control-label required" })
+            <div>
+                @Html.EditorFor(x => x.LastName, new { htmlAttributes = new { @class = "form-control", @readonly = "readonly" } })
+                @Html.ValidationMessageFor(x => x.LastName, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+
+        <div class="form-group">
+            @Html.Label("First Name", htmlAttributes: new { @class = "control-label required" })
+            <div>
+                @Html.EditorFor(x => x.FirstName, new { htmlAttributes = new { @class = "form-control", @readonly = "readonly" } })
+                @Html.ValidationMessageFor(x => x.FirstName, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        @Html.HiddenFor(x => x.UserEmail)
+        <input id="numofHours" name="inhiddenNumberOfHoursRemain" value="@ViewBag.NumOfPersonalHours" type="hidden" />
+        <input id="EmpDateHire" name="inhiddenEmpDateHire"  value="@ViewBag.EmpDateHire" type="hidden"/>
+        <div class="form-group">
+            @Html.Label("Department", htmlAttributes: new { @class = "control-label required" })
+            <div>
+                @Html.EditorFor(x => x.Department, new { htmlAttributes = new { @class = "form-control", @readonly = "readonly" } })
+                @Html.ValidationMessageFor(x => x.Department, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.Label("Title", htmlAttributes: new { @class = "control-label required" })
+            <div>
+                @Html.EditorFor(x => x.Title, new { htmlAttributes = new { @class = "form-control", @readonly = "readonly" } })
+                @Html.ValidationMessageFor(x => x.Title, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.Label("Contact Phone", htmlAttributes: new { @class = "control-label required" })
+            <div>
+                @Html.EditorFor(x => x.ContactPhone, new { htmlAttributes = new { @class = "form-control", @readonly = "readonly" } })
+                @Html.ValidationMessageFor(x => x.ContactPhone, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        @*<div class="form-group">
+                @Html.Label("Remaining personal hours", htmlAttributes: new { @class = "control-label required" })
+                <div>
+                    @ViewBag.NumOfPersonalHours
+                </div>
+            </div>*@
+
+        //if (Convert.ToDouble(ViewBag.NumOfPersonalHours)>=100)
+        //{
+        @*<div class="text-info">You currently have @ViewBag.NumOfPersonalHours of personal hours. You may pick 20 or 40 hours to sell.</div>*@
+        <div class="form-group">
+            
+            @Html.Label("Number of Hours Donating (must be in whole hour increments)", htmlAttributes: new { @class = "control-label required" })
+
+            <div>
+                @Html.EditorFor(x => x.NumOfHoursToDonate, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(x => x.NumOfHoursToDonate, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.Label("Consent election", htmlAttributes: new { @class = "control-label required" })
+            <div>
+                @Html.CheckBoxFor(x => x.ConsentElection, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(x => x.ConsentElection, "", new { @class = "text-danger" })
+            </div>
+            <p>
+                @*By consenting above, I agree to sell back, the selected number hours of my available vacation time. Payout to occur in my regular paycheck in November (standard retirement plan rules apply).*@
+                I request that the hours designated above be deducted from my personal leave account. I understand that I must be a fulltime employee with one (1) year of continuous service and have a personal leave balance requirement of 80 hours at the time of donation in order to donate time.  I understand that a minimum donation of 8 hours of personal leave is required during each open enrollment in order to remain an active participant in the Personal Leave Bank.  I further understand that withdrawals from the bank are subject to the approval of the Personal Leave Bank Committee.
+            </p>
+        </div>
+
+        <div class="form-group">
+            <div>
+                <input type="submit" value="Submit" class="btn btn-info" />
+            </div>
+        </div>
+
+        //}
+
+        @*else
+            {
+                <div class="text-danger">You currently have @ViewBag.NumOfPersonalHours of personal hours.  You do not have 100 or more hours to sell and cannot submit this form.</div>
+
+            }*@
+
+        }
+    }
+}
